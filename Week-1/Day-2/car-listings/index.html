@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Used cars for sale | AutoBazaar</title>
+  <meta name="description" content="Browse used cars for sale and filter by make, body type, fuel and price.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23073f79'/%3E%3Ctext x='8' y='12' font-size='10' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="filter.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#results-heading">Skip to results</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <p class="logo"><a href="./">AutoBazaar</a></p>
+      <nav aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="./" aria-current="page">Buy</a></li>
+          <li><a href="#sell">Sell</a></li>
+          <li><a href="#help">Help</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <h1>Used cars for sale</h1>
+
+    <section class="filters" aria-labelledby="filters-heading">
+      <h2 id="filters-heading">Filter cars</h2>
+      <form id="filter-form" class="filter-form" method="get" action="">
+        <div class="field field--wide">
+          <label for="q">Search</label>
+          <input id="q" name="q" type="search" autocomplete="off" aria-describedby="q-hint">
+          <p id="q-hint" class="hint">Model or city, e.g. Civic or Lahore</p>
+        </div>
+
+        <div class="field">
+          <label for="make">Make</label>
+          <select id="make" name="make">
+            <option value="">Any make</option>
+            <option value="honda">Honda</option>
+            <option value="hyundai">Hyundai</option>
+            <option value="kia">Kia</option>
+            <option value="suzuki">Suzuki</option>
+            <option value="toyota">Toyota</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="body">Body type</label>
+          <select id="body" name="body">
+            <option value="">Any body type</option>
+            <option value="hatchback">Hatchback</option>
+            <option value="sedan">Sedan</option>
+            <option value="suv">SUV</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="max-price">Max price (PKR)</label>
+          <input id="max-price" name="max" type="number" inputmode="numeric" min="0" step="100000" aria-describedby="max-price-hint">
+          <p id="max-price-hint" class="hint">Leave empty for no limit</p>
+        </div>
+
+        <fieldset class="field field--wide">
+          <legend>Fuel</legend>
+          <div class="choices">
+            <label class="choice"><input type="checkbox" name="fuel" value="petrol"> Petrol</label>
+            <label class="choice"><input type="checkbox" name="fuel" value="hybrid"> Hybrid</label>
+            <label class="choice"><input type="checkbox" name="fuel" value="diesel"> Diesel</label>
+          </div>
+        </fieldset>
+
+        <div class="actions field--wide">
+          <button type="submit" class="btn btn--primary">Show cars</button>
+          <button type="reset" class="btn">Clear filters</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="results" aria-labelledby="results-heading">
+      <div class="results__head">
+        <h2 id="results-heading" tabindex="-1">Results</h2>
+        <p id="result-count" class="result-count" role="status">Showing all 12 cars</p>
+      </div>
+
+      <ul class="card-grid" id="card-grid">
+        <li data-make="toyota" data-body="sedan" data-fuel="petrol" data-price="6450000" data-city="Lahore">
+          <article class="card" id="car-1" aria-labelledby="car-1-title">
+            <div class="card__media card__media--sedan" aria-hidden="true"></div>
+            <div class="card__body">
+              <h3 class="card__title" id="car-1-title"><a href="#car-1">2021 Toyota Corolla Altis 1.6</a></h3>
+              <p class="card__price"><span class="visually-hidden">Price: </span>PKR 6,450,000</p>
+              <dl class="specs">
+                <div><dt>Mileage</dt><dd>38,000 km</dd></div>
+                <div><dt>Fuel</dt><dd>Petrol</dd></div>
+                <div><dt>Gearbox</dt><dd>Automatic</dd></div>
+                <div><dt>City</dt><dd>Lahore</dd></div>
+              </dl>
+            </div>
+          </article>
+        </li>
+
+        <li data-make="honda" data-body="sedan" data-fuel="petrol" data-price="8900000" data-city="Karachi">
+          <article class="card" id="car-2" aria-labelledby="car-2-title">
+            <div class="card__media card__media--sedan" aria-hidden="true"></div>
+            <div class="card__body">
+              <h3 class="card__title" id="car-2-title"><a href="#car-2">2023 Honda Civic Oriel</a></h3>
+              <p class="card__price"><span class="visually-hidden">Price: </span>PKR 8,900,000</p>
+              <dl class="specs">
+                <div><dt>Mileage</dt><dd>12,500 km</dd></div>
+                <div><dt>Fuel</dt><dd>Petrol</dd></div>
+                <div><dt>Gearbox</dt><dd>Automatic</dd></div>
+                <div><dt>City</dt><dd>Karachi</dd></div>
+              </dl>
+            </div>
+          </article>
+        </li>
+
+        <li data-make="suzuki" data-body="hatchback" data-fuel="petrol" data-price="2650000" data-city="Islamabad">
+          <article class="card" id="car-3" aria-labelledby="car-3-title">
+            <div class="card__media card__media--hatchback" aria-hidden="true"></div>
+            <div class="card__body">
+              <h3 class="card__title" id="car-3-title"><a href="#car-3">2022 Suzuki Alto VXL AGS</a></h3>
+              <p class="card__price"><span class="visually-hidden">Price: </span>PKR 2,650,000</p>
+              <dl class="specs">
+                <div><dt>Mileage</dt><dd>21,000 km</dd></div>
+                <div><dt>Fuel</dt><dd>Petrol</dd></div>
+                <div><dt>Gearbox</dt><dd>Automatic</dd></div>
+                <div><dt>City</dt><dd>Islamabad</dd></div>
+              </dl>
+            </div>
+          </article>
+        </li>
+
+        <li data-make="toyota" data-body="suv" data-fuel="hybrid" data-price="13500000" data-city="Lahore">
+          <article class="card" id="car-4" aria-labelledby="car-4-title">
+            <div class="card__media card__media--suv" aria-hidden="true"></div>
+            <div class="card__body">
+              <h3 class="card__title" id="car-4-title"><a href="#car-4">2024 Toyota Corolla Cross HEV</a></h3>
+              <p class="card__price"><span class="visually-hidden">Price: </span>PKR 13,500,000</p>
+              <dl class="specs">
+                <div><dt>Mileage</dt><dd>4,200 km</dd></div>
+                <div><dt>Fuel</dt><dd>Hybrid</dd></div>
+                <div><dt>Gearbox</dt><dd>Automatic</dd></div>
+                <div><dt>City</dt><dd>Lahore</dd></div>
+              </dl>
+            </div>
+          </article>
+        </li>
+
+        <li data-make="hyundai" data-body="suv" data-fuel="petrol" data-price="9750000" data-city="Rawalpindi">
+          <article class="card" id="car-5" aria-labelledby="car-5-title">
+            <div class="card__media card__media--suv" aria-hidden="true"></div>
+            <div class="card__body">
+              <h3 class="card__title" id="car-5-title"><a href="#car-5">2022 Hyundai Tucson AWD</a></h3>
+              <p class="card__price"><span class="visually-hidden">Price: </span>PKR 9,750,000</p>
+              <dl class="specs">
+                <div><dt>Mileage</dt><dd>29,000 km</dd></div>
+                <div><dt>Fuel</dt><dd>Petrol</dd></div>
+                <div><dt>Gearbox</dt><dd>Automatic</dd></div>
+                <div><dt>City</dt><dd>Rawalpindi</dd></div>
+              </dl>
+            </div>
+          </article>
+        </li>
+
+        <li data-make="kia" data-body="suv" data-fuel="diesel" data-price="11200000" data-city="Karachi">
+          <article class="card" id="car-6" aria-labelledby="car-6-title">
+            <div class="card__media card__media--suv" aria-hidden="true"></div>
+            <div class="card__body">
+              <h3 class="card__title" id="car-6-title"><a href="#car-6">2021 Kia Sorento 2.2 CRDi</a></h3>
+              <p class="card__price"><span class="visually-hidden">Price: </span>PKR 11,200,000</p>
+              <dl class="specs">
+                <div><dt>Mileage</dt><dd>54,000 km</dd></div>
+                <div><dt>Fuel</dt><dd>Diesel</dd></div>
+                <div><dt>Gearbox</dt><dd>Automatic</dd></div>
+                <div><dt>City</dt><dd>Karachi</dd></div>
+              </dl>
+            </div>
+          </article>
+        </li>
+
+        <li data-make="honda" data-body="hatchback" data-fuel="petrol" data-price="3950000" data-city="Faisalabad">
+          <article class="card" id="car-7" aria-labelledby="car-7-title">
+            <div class="card__media card__media--hatchback" aria-hidden="true"></div>
+            <div class="card__body">
+              <h3 class="card__title" id="car-7-title"><a href="#car-7">2018 Honda Fit 1.3</a></h3>
+              <p class="card__price"><span class="visually-hidden">Price: </span>PKR 3,950,000</p>
+              <dl class="specs">
+                <div><dt>Mileage</dt><dd>71,000 km</dd></div>
+                <div><dt>Fuel</dt><dd>Petrol</dd></div>
+                <div><dt>Gearbox</dt><dd>Automatic</dd></div>
+                <div><dt>City</dt><dd>Faisalabad</dd></div>
+              </dl>
+            </div>
+          </article>
+        </li>
+
+        <li data-make="toyota" data-body="suv" data-fuel="diesel" data-price="21500000" data-city="Islamabad">
+          <article class="card" id="car-8" aria-labelledby="car-8-title">
+            <div class="card__media card__media--suv" aria-hidden="true"></div>
+            <div class="card__body">
+              <h3 class="card__title" id="car-8-title"><a href="#car-8">2020 Toyota Fortuner Legender</a></h3>
+              <p class="card__price"><span class="visually-hidden">Price: </span>PKR 21,500,000</p>
+              <dl class="specs">
+                <div><dt>Mileage</dt><dd>66,000 km</dd></div>
+                <div><dt>Fuel</dt><dd>Diesel</dd></div>
+                <div><dt>Gearbox</dt><dd>Automatic</dd></div>
+                <div><dt>City</dt><dd>Islamabad</dd></div>
+              </dl>
+            </div>
+          </article>
+        </li>
+
+        <li data-make="suzuki" data-body="hatchback" data-fuel="petrol" data-price="4100000" data-city="Multan">
+          <article class="card" id="car-9" aria-labelledby="car-9-title">
+            <div class="card__media card__media--hatchback" aria-hidden="true"></div>
+            <div class="card__body">
+              <h3 class="card__title" id="car-9-title"><a href="#car-9">2023 Suzuki Swift GLX CVT</a></h3>
+              <p class="card__price"><span class="visually-hidden">Price: </span>PKR 4,100,000</p>
+              <dl class="specs">
+                <div><dt>Mileage</dt><dd>9,800 km</dd></div>
+                <div><dt>Fuel</dt><dd>Petrol</dd></div>
+                <div><dt>Gearbox</dt><dd>Automatic</dd></div>
+                <div><dt>City</dt><dd>Multan</dd></div>
+              </dl>
+            </div>
+          </article>
+        </li>
+
+        <li data-make="hyundai" data-body="sedan" data-fuel="hybrid" data-price="10600000" data-city="Lahore">
+          <article class="card" id="car-10" aria-labelledby="car-10-title">
+            <div class="card__media card__media--sedan" aria-hidden="true"></div>
+            <div class="card__body">
+              <h3 class="card__title" id="car-10-title"><a href="#car-10">2023 Hyundai Elantra Hybrid</a></h3>
+              <p class="card__price"><span class="visually-hidden">Price: </span>PKR 10,600,000</p>
+              <dl class="specs">
+                <div><dt>Mileage</dt><dd>15,300 km</dd></div>
+                <div><dt>Fuel</dt><dd>Hybrid</dd></div>
+                <div><dt>Gearbox</dt><dd>Automatic</dd></div>
+                <div><dt>City</dt><dd>Lahore</dd></div>
+              </dl>
+            </div>
+          </article>
+        </li>
+
+        <li data-make="kia" data-body="hatchback" data-fuel="petrol" data-price="3800000" data-city="Peshawar">
+          <article class="card" id="car-11" aria-labelledby="car-11-title">
+            <div class="card__media card__media--hatchback" aria-hidden="true"></div>
+            <div class="card__body">
+              <h3 class="card__title" id="car-11-title"><a href="#car-11">2021 Kia Picanto 1.0 AT</a></h3>
+              <p class="card__price"><span class="visually-hidden">Price: </span>PKR 3,800,000</p>
+              <dl class="specs">
+                <div><dt>Mileage</dt><dd>33,000 km</dd></div>
+                <div><dt>Fuel</dt><dd>Petrol</dd></div>
+                <div><dt>Gearbox</dt><dd>Automatic</dd></div>
+                <div><dt>City</dt><dd>Peshawar</dd></div>
+              </dl>
+            </div>
+          </article>
+        </li>
+
+        <li data-make="honda" data-body="suv" data-fuel="petrol" data-price="7600000" data-city="Karachi">
+          <article class="card" id="car-12" aria-labelledby="car-12-title">
+            <div class="card__media card__media--suv" aria-hidden="true"></div>
+            <div class="card__body">
+              <h3 class="card__title" id="car-12-title"><a href="#car-12">2022 Honda HR-V VTi-S</a></h3>
+              <p class="card__price"><span class="visually-hidden">Price: </span>PKR 7,600,000</p>
+              <dl class="specs">
+                <div><dt>Mileage</dt><dd>27,500 km</dd></div>
+                <div><dt>Fuel</dt><dd>Petrol</dd></div>
+                <div><dt>Gearbox</dt><dd>Manual</dd></div>
+                <div><dt>City</dt><dd>Karachi</dd></div>
+              </dl>
+            </div>
+          </article>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Training exercise. Listings are made up.</p>
+    </div>
+  </footer>
+</body>
+</html>
